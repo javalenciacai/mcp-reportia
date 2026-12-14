@@ -13,4 +13,4 @@ Las 66 herramientas, las variables de entorno y su comportamiento son los mismos
 ## Lo que todavía puede fallar
 
 - Siguen vigentes los fallos de 0.1.3: las herramientas que devuelven listas fallaban (corregido en 0.1.6) y los filtros no llegaban a Reportia (corregido en 0.3.7).
-- Esta versión, como todas las publicadas hasta hoy, ofrece también herramientas que **cambian o borran datos** en Reportia (por ejemplo, borrar todos los movimientos de una empresa) y **no tiene modo de solo lectura**. Quien conecta un asistente al paquete debe tenerlo en cuenta.
+- Esta versión ofrece también herramientas que **cambian o borran datos** en Reportia (por ejemplo, borrar todos los movimientos de una empresa) y **no tiene modo de solo lectura**. Quien conecta un asistente al paquete debe tenerlo en cuenta.
