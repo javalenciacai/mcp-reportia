@@ -28,6 +28,7 @@ variables de entorno se pueden usar y qué se corrige. Se escribe en español, t
 nota, o la nota corresponde a una versión ya publicada, se agrega la versión:
 `AAAA-MM-DD-mcp-reportia-vX.Y.Z.md`. La fecha de una versión ya publicada es la de su tag
 (`git log -1 --format=%ad --date=short vX.Y.Z`).
+Si la nota se redacta antes de publicar, se renombra a la fecha de publicación cuando se publica.
 
 ## Cómo se escribe
 

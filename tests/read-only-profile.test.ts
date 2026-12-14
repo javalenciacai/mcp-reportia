@@ -411,9 +411,31 @@ describe('HU-0 · el perfil es opcional y no cambia el comportamiento por defect
       }
     });
 
+    const RISK_NOTE = '2026-11-25-mcp-reportia-v0.5.0.md';
+    // Selección por nombre, independiente del orden en que el sistema de ficheros devuelva los nombres.
+    const pickRiskNote = (names: string[]) => names.filter((n) => n === RISK_NOTE);
+
+    it('la selección de la nota de riesgos no depende del orden de los nombres', () => {
+      const names = notes.map((n) => path.basename(n));
+      expect(names).toContain(RISK_NOTE);
+      const forward = pickRiskNote(names);
+      expect(forward).toEqual([RISK_NOTE]);
+      expect(pickRiskNote([...names].reverse())).toEqual(forward);
+      expect(pickRiskNote([...names].sort().reverse())).toEqual(forward);
+      expect(pickRiskNote([...names].sort((a, b) => b.localeCompare(a)))).toEqual(forward);
+    });
+
+    it('hay una sola nota sin sufijo de versión (la vigente) y la de riesgos lleva sufijo', () => {
+      const unsuffixed = notes.map((n) => path.basename(n)).filter((n) => /^\d{4}-\d{2}-\d{2}-mcp-reportia\.md$/.test(n));
+      expect(unsuffixed).toHaveLength(1);
+      expect(RISK_NOTE).toMatch(/-v\d+\.\d+\.\d+\.md$/);
+    });
+
     it('la nota de release dice que para el chat de producción «no cambia» y lista los riesgos vigentes', () => {
-      const note = docs.find((d) => /^release-notes[\\/]\d{4}-\d{2}-\d{2}-mcp-reportia\.md$/.test(d.f));
-      expect(note, 'falta la nota de release').toBeDefined();
+      // La nota que documenta los riesgos de forma explícita se fija por nombre: la 0.5.1 los
+      // remite a la versión anterior y no los repite.
+      const note = docs.find((d) => path.basename(d.f) === RISK_NOTE);
+      expect(note, `falta la nota ${RISK_NOTE}`).toBeDefined();
       const t = note!.text;
       expect(t).toMatch(/chat de producci[oó]n no cambia/i);
       expect(t).toMatch(/Lo que NO cambia/);
