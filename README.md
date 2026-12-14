@@ -54,18 +54,19 @@ Este repo publica a **npm** y al **MCP Registry oficial** cuando se empuja una e
 
 ### Qué hace el workflow
 
-1. **Job `validate`** — Node 24; `npm ci`, typecheck, test, build y `npm run test:smoke`. Compara `package.json.version` con la versión de la etiqueta y falla si difieren; si `server.json` no coincide con `package.json`, lo sincroniza (el MCP Registry rechaza versiones distintas).
+1. **Job `validate`** — Node 24; `npm ci`, typecheck, test, build y `npm run test:smoke`. Su paso «Gate» compara `package.json.version` con la versión derivada de la etiqueta (o del `version` de una ejecución manual) y **sale con error si difieren**: no publica nada. Después, el paso «Sync server.json» ajusta `server.json` a `package.json` solo en el espacio de trabajo de este job, sin empujarlo; los jobs de publicación hacen su propio checkout y no lo reciben. Por eso `server.json` debe quedar ya con la versión correcta en el commit etiquetado (el MCP Registry rechaza versiones distintas).
 2. **Job `publish-npm`** — publica con `npm publish --provenance --access public`, autenticado con el secreto `NPM_TOKEN` del repositorio. Si esa versión ya está en npm, omite la publicación.
 3. **Job `publish-mcp-registry`** — valida y publica `server.json` con `mcp-publisher`. El paso de publicar está marcado `continue-on-error`: si el registro lo rechaza, el workflow no falla y el registro puede seguir mostrando una versión anterior.
-4. **Job `release`** — crea un GitHub Release con notas auto-generadas.
+4. **Job `release`** — crea un GitHub Release con notas auto-generadas. Corre después de `publish-npm` y `publish-mcp-registry`, solo con la puerta abierta y solo al empujar una etiqueta `v*` o en una ejecución manual; si el Release de esa etiqueta ya existe, no lo vuelve a crear.
 
 ### Hacer un release
 
 1. Sube la versión en `package.json` y en `server.json` (deben quedar iguales en el commit).
 2. Añade la entrada del `CHANGELOG.md` y la nota de release en `release-notes/`.
-3. Lleva el cambio a `main` y crea la etiqueta con la misma versión: `git tag v<versión>` y `git push origin v<versión>`.
+3. Haz commit y lleva el cambio a `main` (push o merge). La versión debe estar ya en el commit que vas a etiquetar.
+4. Solo entonces crea la etiqueta con la misma versión sobre ese commit: `git tag v<versión>` y `git push origin v<versión>`. El workflow lee `package.json` del commit etiquetado; si la etiqueta se creó antes de subir la versión, la puerta falla.
 
-Para un release fuera del flujo normal, ve a GitHub → Actions → «Publish» → «Run workflow» y, si hace falta, pasa un `version` que sustituya al de `package.json`.
+Para reintentar a mano, ve a GitHub → Actions → «Publish» → «Run workflow». El campo `version` **no sirve para sustituir** la versión de `package.json`: el paso «Gate» compara ambas y, si difieren, el job `validate` falla y no se publica nada. Déjalo vacío (publica la versión de `package.json` de la rama elegida) o ponle exactamente esa versión. Tampoco se puede corregir `server.json` en ese momento: la sincronización del job `validate` no llega a los jobs que publican. Para publicar otra versión, súbela en `package.json` y `server.json`, haz commit, empuja y crea la etiqueta, como arriba.
 
 ### Rollback
 
