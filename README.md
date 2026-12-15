@@ -289,7 +289,7 @@ El servidor expone **66 herramientas** con el prefijo `reportia_`. Todas devuelv
 | Terceros | `src/tools/third-parties.ts` | 4 |
 | Vendedor × factura | `src/tools/salesperson-invoice.ts` | 11 |
 | Línea × centro de costo | `src/tools/line-cost-center.ts` | 22 |
-| Operaciones (uploads, colas, SIIGO) | `src/tools/operations.ts` | 10 |
+| Operaciones (uploads, colas, integración contable) | `src/tools/operations.ts` | 10 |
 | **Total** | | **66** |
 
 ### Salud y autenticación (`src/tools/auth-health.ts`)
@@ -392,9 +392,9 @@ Dominio más extenso: gestiona mapeos línea-grupo, mapeos centro de costo, cent
 | `reportia_cost_center_report_export_excel`        | Descarga binaria     | Exporta el resultado del reporte a Excel.                                    |
 | `reportia_cost_center_report_export_pdf`          | Descarga binaria     | Exporta el resultado del reporte a PDF.                                      |
 
-### Operaciones (`src/tools/operations.ts`) — uploads, colas y SIIGO
+### Operaciones (`src/tools/operations.ts`) — uploads, colas e integración contable
 
-Todas las tools de este módulo son **read-only**: historial/estado de uploads, salud del sistema de colas y de los workers, y herramientas de **consulta** sobre SIIGO (settings, clientes, corridas, trazas, schedules, historial). **No** hay tools de mutación, de subida `multipart/form-data`, ni de control de colas en esta versión.
+Todas las tools de este módulo son **read-only**: historial/estado de uploads, salud del sistema de colas y de los workers, y herramientas de **consulta** sobre la integración contable (configuración, clientes, corridas, trazas, programaciones e historial). **No** hay tools de mutación, de subida `multipart/form-data`, ni de control de colas en esta versión.
 
 | Tool                                       | Tipo            | Descripción                                                                  |
 | ------------------------------------------ | --------------- | ---------------------------------------------------------------------------- |
@@ -402,12 +402,12 @@ Todas las tools de este módulo son **read-only**: historial/estado de uploads, 
 | `reportia_upload_status_get`               | Detalle         | Estado de un upload específico (`GET /api/upload/:uploadId/status`).         |
 | `reportia_health_queue_system`             | Diagnóstico     | Salud del sistema de colas (`GET /api/health/queue-system`).                 |
 | `reportia_health_workers`                  | Diagnóstico     | Salud de los workers y lag de la cola (`GET /api/queue/workers/health`).      |
-| `reportia_siigo_settings_get`              | Configuración   | Settings SIIGO Pyme de una empresa (`GET /api/companies/:companyId/siigo-settings`). |
-| `reportia_siigo_clients_list`              | Listado         | Clientes remotos SIIGO disponibles para una empresa (`GET /api/companies/:companyId/siigo/clients`). |
-| `reportia_siigo_sync_runs_list`            | Listado         | Corridas de sincronización SIIGO (`GET /api/companies/:companyId/siigo/sync/runs`). |
-| `reportia_siigo_run_trace_get`             | Detalle         | Trazabilidad de una corrida SIIGO (`GET /api/companies/:companyId/siigo/sync/runs/:runId/trace`). |
-| `reportia_siigo_schedules_list`            | Listado         | Schedules de sincronización SIIGO (`GET /api/companies/:companyId/siigo/schedules`). |
-| `reportia_siigo_history_get`               | Historial       | Historial de comandos SIIGO (`GET /api/companies/:companyId/siigo/history`). |
+| `reportia_siigo_settings_get`              | Configuración   | Configuración de la integración contable de una empresa. |
+| `reportia_siigo_clients_list`              | Listado         | Clientes remotos disponibles en la plataforma contable de una empresa. |
+| `reportia_siigo_sync_runs_list`            | Listado         | Corridas de sincronización contable. |
+| `reportia_siigo_run_trace_get`             | Detalle         | Trazabilidad de una corrida de sincronización contable. |
+| `reportia_siigo_schedules_list`            | Listado         | Programaciones de sincronización contable. |
+| `reportia_siigo_history_get`               | Historial       | Historial de comandos de la integración contable. |
 
 > ⚠️ Las tools marcadas como **Destructiva** requieren el parámetro `{ "confirm": true }` en su input. Si no se envía, el handler valida con `assertConfirmed(input, '<tool-name>')` (definido en `src/tool-base.ts`) y devuelve un error con `code: "GUARD_REJECTED"` **antes** de cualquier llamada HTTP. El LLM debe pedir confirmación explícita al usuario antes de invocarlas.
 

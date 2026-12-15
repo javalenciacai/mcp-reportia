@@ -2,7 +2,7 @@
  * Herramientas read-only de operacion:
  *  - Historial y estado de cargas (uploads)
  *  - Salud de colas y workers
- *  - SIIGO: settings, clients, sync runs, run trace, schedules, history
+ *  - Integración contable: settings, clients, sync runs, run trace, schedules, history
  *
  * Todas estas tools exponen unicamente GETs verificados en
  *   C:\james\Reportia\server\routes.ts
@@ -103,7 +103,7 @@ const workersHealthTool: ToolDefinition<typeof WorkersHealthInput> = {
 };
 
 // =========================================================================
-// SIIGO: settings, clients, sync runs, schedules, history (todas GET)
+// Integración contable: settings, clients, sync runs, schedules, history (todas GET)
 // =========================================================================
 
 const SiigoSettingsInput = CompanyIdInput;
@@ -111,7 +111,7 @@ const SiigoSettingsInput = CompanyIdInput;
 const siigoSettingsTool: ToolDefinition<typeof SiigoSettingsInput> = {
   name: 'reportia_siigo_settings_get',
   description:
-    'Obtiene la configuracion SIIGO Pyme de una empresa (GET /api/companies/:companyId/siigo-settings).',
+    'Obtiene la configuración de la integración contable de una empresa.',
   inputSchema: SiigoSettingsInput,
   handler: async (input, ctx) => {
     try {
@@ -131,7 +131,7 @@ const SiigoClientsInput = CompanyIdInput;
 const siigoClientsTool: ToolDefinition<typeof SiigoClientsInput> = {
   name: 'reportia_siigo_clients_list',
   description:
-    'Lista los clientes remotos disponibles en SIIGO para una empresa (proxy contra el servicio SIIGO; requiere token externo vigente) (GET /api/companies/:companyId/siigo/clients).',
+    'Lista los clientes remotos disponibles en la plataforma contable de la empresa (requiere un token externo vigente).',
   inputSchema: SiigoClientsInput,
   handler: async (input, ctx) => {
     try {
@@ -154,7 +154,7 @@ const SiigoSyncRunsInput = CompanyIdInput.extend({
 const siigoSyncRunsTool: ToolDefinition<typeof SiigoSyncRunsInput> = {
   name: 'reportia_siigo_sync_runs_list',
   description:
-    'Lista las corridas de sincronizacion SIIGO de una empresa (GET /api/companies/:companyId/siigo/sync/runs). Parametro opcional `limit` (1-200, por defecto 50).',
+    'Lista las corridas de sincronización contable de una empresa. Parametro opcional `limit` (1-200, por defecto 50).',
   inputSchema: SiigoSyncRunsInput,
   handler: async (input, ctx) => {
     try {
@@ -180,7 +180,7 @@ const SiigoRunTraceInput = CompanyIdInput.extend({
 const siigoRunTraceTool: ToolDefinition<typeof SiigoRunTraceInput> = {
   name: 'reportia_siigo_run_trace_get',
   description:
-    'Obtiene la trazabilidad completa (trace) de una corrida de sincronizacion SIIGO especifica (GET /api/companies/:companyId/siigo/sync/runs/:runId/trace).',
+    'Obtiene la trazabilidad completa (trace) de una corrida de sincronización contable especifica.',
   inputSchema: SiigoRunTraceInput,
   handler: async (input, ctx) => {
     try {
@@ -200,7 +200,7 @@ const SiigoSchedulesInput = CompanyIdInput;
 const siigoSchedulesTool: ToolDefinition<typeof SiigoSchedulesInput> = {
   name: 'reportia_siigo_schedules_list',
   description:
-    'Lista las programaciones (schedules) de sincronizacion SIIGO configuradas para una empresa (GET /api/companies/:companyId/siigo/schedules).',
+    'Lista las programaciones (schedules) de sincronización contable configuradas para una empresa.',
   inputSchema: SiigoSchedulesInput,
   handler: async (input, ctx) => {
     try {
@@ -225,7 +225,7 @@ const SiigoHistoryInputWithConfirm = z.object({
 const siigoHistoryTool: ToolDefinition<typeof SiigoHistoryInputWithConfirm> = {
   name: 'reportia_siigo_history_get',
   description:
-    'Obtiene el historial de comandos SIIGO de una empresa. ⚠️ ATENCION: si el servidor detecta comandos activos, dispara una sincronizacion on-demand antes de devolver el resultado. DESTRUCTIVA: requiere { confirm: true } para evitar sincronizaciones accidentales.',
+    'Obtiene el historial de comandos de la integración contable de una empresa. ⚠️ ATENCION: si el servidor detecta comandos activos, dispara una sincronizacion on-demand antes de devolver el resultado. DESTRUCTIVA: requiere { confirm: true } para evitar sincronizaciones accidentales.',
   inputSchema: SiigoHistoryInputWithConfirm,
   destructive: true,
   handler: async (input, ctx) => {
