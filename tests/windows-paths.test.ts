@@ -11,14 +11,25 @@ function containsPrivatePath(content: string): boolean {
       return true;
     }
   }
-  return /(?<![\w/])\/(?:home|Users)\/[\w.-]+/.test(content);
+  return /(?<![\p{L}\p{N}\p{M}_.~\/-])(?:file:\/\/)?\/(?:home|Users)\/[\p{L}\p{N}_.-]/u.test(content);
 }
 
 test.each(['home', 'Users'])('detecta rutas personales bajo /%s', (root) => {
   const home = `/${root}/cuenta-demo`;
   expect(containsPrivatePath(home)).toBe(true);
   expect(containsPrivatePath(`ruta = "${home}/projects/repo"`)).toBe(true);
-  expect(containsPrivatePath(`docs${home}`)).toBe(false);
+  expect(containsPrivatePath(`file://${home}/repo`)).toBe(true);
+  expect(containsPrivatePath(`/${root}/ñandú`)).toBe(true);
+  expect(containsPrivatePath(`file:///${root}/東京/repo`)).toBe(true);
+});
+
+test.each(['home', 'Users'])('permite rutas relativas y marcadores bajo %s', (root) => {
+  for (const prefix of ['.', '..', 'docs', 'src', '~', 'café']) {
+    expect(containsPrivatePath(`${prefix}/${root}/bob`)).toBe(false);
+  }
+  expect(containsPrivatePath(`./${root}/x`)).toBe(false);
+  expect(containsPrivatePath('~/projects/repo')).toBe(false);
+  expect(containsPrivatePath(`file:///${root}/<user>/repo`)).toBe(false);
   expect(containsPrivatePath(`/${root}/<usuario>/projects/<repo>`)).toBe(false);
 });
 
