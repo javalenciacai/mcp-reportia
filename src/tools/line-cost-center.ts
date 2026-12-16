@@ -2,7 +2,7 @@
  * Herramientas MCP para mapeos de líneas/grupos, mapeos de centros de costo y
  * reportes configurables de centros de costo de Reportia.
  *
- * Rutas verificadas contra `C:\james\Reportia\server\routes.ts` y
+ * Rutas verificadas contra `C:\<workspace>\Reportia\server\routes.ts` y
  * `server/routes/*.ts`. Únicamente endpoints reales. Los schemas Zod
  * reflejan los campos documentados en `shared/schema.ts` y
  * `server/services/custom-cost-center-report-service.ts`.

@@ -12,7 +12,7 @@
  *   ValidationError, RowLimitError, NetworkError, TimeoutError).
  *
  * Disenado para ser consumido por las herramientas MCP. NO usa los
- * secretos de C:\\james\\Reportia\\.env: las credenciales se inyectan
+ * secretos de C:\\<workspace>\\Reportia\\.env: las credenciales se inyectan
  * desde variables de entorno.
  */
 import * as fs from 'node:fs/promises';

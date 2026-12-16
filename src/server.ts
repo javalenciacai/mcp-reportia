@@ -94,9 +94,9 @@ async function main() {
  * exited immediately with code 0.
  *
  * A second pitfall under Git Bash on Windows: `process.argv[1]` may arrive
- * as a POSIX-style path such as `/c/james/mcp-reportia/dist/server.js`
+ * as a POSIX-style path such as `/c/<workspace>/mcp-reportia/dist/server.js`
  * while `fileURLToPath(import.meta.url)` yields the native form
- * `C:\james\mcp-reportia\dist\server.js`. Plain `path.resolve` on either
+ * `C:\<workspace>\mcp-reportia\dist\server.js`. Plain `path.resolve` on either
  * side keeps its input flavor, so the equality check fails and main() is
  * never invoked.
  *

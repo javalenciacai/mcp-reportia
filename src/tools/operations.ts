@@ -5,8 +5,8 @@
  *  - SIIGO: settings, clients, sync runs, run trace, schedules, history
  *
  * Todas estas tools exponen unicamente GETs verificados en
- *   C:\james\Reportia\server\routes.ts
- *   C:\james\Reportia\server\auth-middleware.ts
+ *   C:\<workspace>\Reportia\server\routes.ts
+ *   C:\<workspace>\Reportia\server\auth-middleware.ts
  * y delegan en `resolveCompanyId` / `ok` / `fail` de tool-base.
  */
 import { z } from 'zod';

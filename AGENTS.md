@@ -15,6 +15,10 @@ Guía para quien trabaje en este repositorio, sea una persona o un agente de có
   en lenguaje de quien lo usa, no de quien lo desarrolla. La convención está en
   [`release-notes/README.md`](./release-notes/README.md). Los cambios de infraestructura van en
   `CHANGELOG.md`, no en la nota.
+- **Contrato público**: por decisión del Owner del 2026-12-16, queda diferido el cambio de los
+  identificadores publicados y las rutas HTTP del backend porque forman parte del contrato.
+  Se generaliza solo la prosa. Se conservan también los nombres de los siete tipos de entrada
+  de la integración contable, sin alias ni transición.
 - **Este repositorio es público**: no se publican identificadores internos de trabajo, rutas locales,
   credenciales ni el detalle de huecos de seguridad. Si un fallo conocido afecta a quien usa el
   paquete, la nota de release lo dice de forma general y sin explicar cómo se explota.

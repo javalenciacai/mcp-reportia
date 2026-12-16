@@ -9,7 +9,7 @@
  * tokens SMTP, passwords de correo o cuerpos de mensaje.
  *
  * Endpoints Reportia cubiertos (verificados contra
- * C:\james\Reportia\server\routes.ts y routes/invoice-email.ts):
+ * C:\<workspace>\Reportia\server\routes.ts y routes/invoice-email.ts):
  *
  *   GET    /api/companies/:companyId/salesperson-mappings
  *   POST   /api/companies/:companyId/salesperson-mappings
