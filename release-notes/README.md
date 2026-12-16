@@ -64,10 +64,10 @@ La fecha de una versión publicada es la de **su etiqueta**, no la del commit al
 - **Etiqueta ligera:** no tiene fecha de etiqueta (no hay `tagger`). La mejor aproximación es la fecha del **committer**: `git log -1 --format=%cd --date=short vX.Y.Z`. **Nunca** se usa la del autor (`%ad`), que puede ser anterior si alguien hizo `rebase` o `amend`.
 - **Regla que evita el caso anterior:** usar siempre etiqueta anotada y crearla el día de la publicación. Así la fecha de la versión **es** la de su etiqueta y no hay nada que aproximar.
 
+**Aviso:** `git log -1 --format=%ad --date=short vX.Y.Z` (fecha del autor) coincide hoy con la fecha de la etiqueta en las versiones revisadas, por lo que el defecto está latente. El día que se etiquete en otro día, o al recuperar un release antiguo, se anunciará una fecha que no es la de publicación. Por eso no basta con que el comando sea correcto: esta regla debe aplicarse siempre.
+
 En este repositorio hay 16 etiquetas: 9 ligeras y 7 anotadas, así que la ligera es la mayoría y una
 guía que solo dijera «usa `%(taggerdate:short)`» dejaría sin respuesta a más de la mitad de los casos.
-
-**Aviso:** `git log -1 --format=%ad --date=short vX.Y.Z` (fecha del autor) coincide hoy con la fecha de la etiqueta en las versiones revisadas, por lo que el defecto está latente. El día que se etiquete en otro día, o al recuperar un release antiguo, se anunciará una fecha que no es la de publicación. Por eso no basta con que el comando sea correcto: esta regla debe aplicarse siempre.
 
 ## Cómo se escribe cada afirmación
 
