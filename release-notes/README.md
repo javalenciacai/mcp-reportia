@@ -49,12 +49,11 @@ Cuando el contenido de una nota se integró en la nota definitiva de su versión
 Antes de enlazar, **comprueba que el fichero existe en el destino elegido** (etiqueta o commit): `git cat-file -e <destino>:release-notes/<nombre>.md` no debe dar error.
 
 **Ejemplo de este repo** (no forma parte del texto común). La nota de la v0.5.1 dentro de la etiqueta
-`v0.5.1` se llama `2026-11-27-mcp-reportia.md`: su nombre cambió después, cuando se ajustó la fecha a la
-de publicación y se le añadió la versión. Se cita con su etiqueta, en el árbol de esa etiqueta, con el
-nombre que tiene allí:
+`v0.5.1` se llama `2026-11-27-mcp-reportia.md`: su nombre cambió después, cuando se le añadió la versión.
+Se cita con su etiqueta, en el árbol de esa etiqueta, con el nombre que tiene allí:
 <https://github.com/javalenciacai/mcp-reportia/blob/v0.5.1/release-notes/2026-11-27-mcp-reportia.md>
 (`git cat-file -e v0.5.1:release-notes/2026-11-27-mcp-reportia.md` no da error). Con el nombre actual de la
-rama (`2026-12-14-mcp-reportia-v0.5.1.md`) esa cita no resolvería dentro de la etiqueta.
+rama (`2026-11-27-mcp-reportia-v0.5.1.md`), que solo difiere en el sufijo de versión, esa cita no resolvería dentro de la etiqueta.
 
 ### Fecha de una versión
 

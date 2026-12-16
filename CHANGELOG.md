@@ -2,10 +2,10 @@
 
 ## Sin publicar
 
-- Documentación: la nota vigente de la v0.5.1 pasa a llamarse `2026-12-14-mcp-reportia-v0.5.1.md` (renombrado puro, mismo contenido) y `release-notes/README.md` se alinea con la regla unificada de nombres: toda nota publicada lleva su versión, distintivo `-integrada` para las absorbidas, guía de citas y fecha de una versión según el tipo de etiqueta.
+- Documentación: la nota vigente de la v0.5.1 pasa a llamarse `2026-11-27-mcp-reportia-v0.5.1.md` (renombrado puro, mismo contenido) y `release-notes/README.md` se alinea con la regla unificada de nombres: toda nota publicada lleva su versión, distintivo `-integrada` para las absorbidas, guía de citas y fecha de una versión según el tipo de etiqueta.
 - Documentación: el texto común de `release-notes/README.md` (nombres, nota `-integrada`, citas, fecha de una versión y redacción) se cita literal del canónico publicado en el repositorio del método, etiqueta `v0.5.6`.
 
-- [Nota de versión](release-notes/2026-12-14-mcp-reportia-v0.5.1.md)
+- [Nota de versión](release-notes/2026-11-27-mcp-reportia-v0.5.1.md)
 
 ## v0.5.1
 
