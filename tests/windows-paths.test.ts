@@ -11,8 +11,31 @@ function containsPrivatePath(content: string): boolean {
       return true;
     }
   }
-  return /(?<![\p{L}\p{N}\p{M}_.~\/-])(?:file:\/\/)?\/(?:home|Users)\/[\p{L}\p{N}_.-]/u.test(content);
+  // Solo cubrimos rutas directas y file:/// sin autoridad. Excluimos file://localhost
+  // y la doble barra tras la raíz porque son formas poco habituales que exigirían
+  // interpretar la autoridad o normalizar separadores en texto libre.
+  return /(?<![\p{L}\p{N}\p{M}_.~\/-])(?:file:\/\/)?\/(?:home|Users)\/(?:[\p{L}\p{N}_.-]|%[0-9a-f]{2})/iu.test(content);
 }
+
+test.each(['home', 'Users'])('detecta iniciales codificadas bajo %s', (root) => {
+  expect(containsPrivatePath(`file:///${root}/%64emo`)).toBe(true);
+  expect(containsPrivatePath(`file:///${root}/%C3%B1andú`)).toBe(true);
+  expect(containsPrivatePath(`docs/${root}/%64emo`)).toBe(false);
+  expect(containsPrivatePath(`/${root}/%GG`)).toBe(false);
+});
+
+test.each(['HOME', 'USERS', 'HoMe', 'users'])('detecta variantes de /%s', (root) => {
+  expect(containsPrivatePath(`/${root}/demo`)).toBe(true);
+  expect(containsPrivatePath(`file:///${root}/%64emo`)).toBe(true);
+  expect(containsPrivatePath(`docs/${root}/demo`)).toBe(false);
+});
+
+test('deja fuera las autoridades locales y las barras duplicadas', () => {
+  for (const root of ['home', 'Users']) {
+    expect(containsPrivatePath(`file://localhost/${root}/x`)).toBe(false);
+    expect(containsPrivatePath(`/${root}//x`)).toBe(false);
+  }
+});
 
 test.each(['home', 'Users'])('detecta rutas personales bajo /%s', (root) => {
   const home = `/${root}/cuenta-demo`;
