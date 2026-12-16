@@ -24,11 +24,52 @@ variables de entorno se pueden usar y qué se corrige. Se escribe en español, t
 
 ## Nombre del archivo
 
-`AAAA-MM-DD-mcp-reportia.md` con la fecha en que se publica la versión. Si ese día hay más de una
-nota, o la nota corresponde a una versión ya publicada, se agrega la versión:
-`AAAA-MM-DD-mcp-reportia-vX.Y.Z.md`. La fecha de una versión ya publicada es la de su tag
-(`git log -1 --format=%ad --date=short vX.Y.Z`).
-Si la nota se redacta antes de publicar, se renombra a la fecha de publicación cuando se publica.
+> **Cita pendiente de verificación.** Este bloque reproduce el texto canónico previsto para la
+> v0.5.6 de `kaizen-org` en `release-notes/README.md`. Cuando se publique, se cotejará la cita
+> con el original y se corregirá cualquier diferencia.
+
+**Invariante: ninguna nota publicada queda sin sufijo de versión.** El nombre base
+`AAAA-MM-DD-mcp-reportia.md` se usa **solo mientras la nota no se ha publicado**; al publicarse, la
+nota se renombra y lleva su versión: `AAAA-MM-DD-mcp-reportia-vX.Y.Z.md`, con la fecha de
+publicación de esa versión. Si un mismo día se publican dos versiones, **cada nota lleva la suya**.
+
+### Nota absorbida: el distintivo `-integrada`
+
+Cuando **una nota se integró en la nota definitiva de su versión**, la nota anterior se conserva con
+el distintivo `-integrada`. Significa que **el contenido de esa nota se integró en la nota
+definitiva de su versión**; no es la nota vigente, y quien busque qué cambió en esa versión debe leer
+la otra. El nombre queda `AAAA-MM-DD-mcp-reportia-vX.Y.Z-integrada.md`. El distintivo es fijo: sin
+él, nadie puede reconocer ni buscar una nota absorbida.
+
+### Fecha de una versión
+
+La fecha de una versión publicada es la de su **etiqueta**, no la de un commit cualquiera. Hay tres
+casos, según cómo esté hecha la etiqueta (`git cat-file -t vX.Y.Z` devuelve `tag` si es anotada y
+`commit` si es ligera):
+
+| Etiqueta | Comando | Qué devuelve |
+|---|---|---|
+| Anotada | `git for-each-ref refs/tags/vX.Y.Z --format='%(taggerdate:short)'` | La fecha de la etiqueta. |
+| Ligera | `git log -1 --format=%cd --date=short vX.Y.Z` | No hay fecha de etiqueta (no hay *tagger*): `%(taggerdate:short)` sale vacío. La mejor aproximación es la fecha del *committer* (`%cd`), **nunca** la del autor (`%ad`). |
+| Regla que evita el caso ligero | Usar **siempre etiqueta anotada** y ponerla **el día de la publicación**. | La fecha de la versión **es** la de su etiqueta. |
+
+En este repositorio hay 16 etiquetas: 9 ligeras y 7 anotadas, así que la ligera es la mayoría y una
+guía que solo dijera «usa `%(taggerdate:short)`» dejaría sin respuesta a más de la mitad de los casos.
+
+**Aviso:** el comando que se usaba antes, `git log -1 --format=%ad --date=short vX.Y.Z`, da la fecha
+del **autor** del commit. Hoy coincide con la de la etiqueta en las etiquetas medidas, así que el
+defecto está **latente**: el día que una etiqueta se ponga en otro día, o al recuperar un release
+antiguo, se anunciaría una fecha que no es la de publicación.
+
+### Cómo citar una nota
+
+- **Una nota ya publicada se cita con su etiqueta** (el árbol de su tag, no la rama de código):
+  el nombre del archivo puede haber cambiado desde entonces, pero **el contenido es el mismo**.
+- **Si la nota no tiene etiqueta** (porque se escribió **después** de su propia etiqueta, o porque su
+  versión se publicó sin etiqueta SemVer), se cita **por el commit en que se añadió** o **por una
+  etiqueta posterior que ya la contenga**.
+- Antes de enlazar, **comprueba que el archivo existe en el destino que eliges**
+  (`git ls-tree --name-only <etiqueta-o-commit> release-notes/`).
 
 ## Cómo se escribe
 
@@ -59,7 +100,7 @@ Reglas:
 
 | Qué | Dónde |
 |---|---|
-| Notas de release | `release-notes/AAAA-MM-DD-mcp-reportia[-vX.Y.Z].md` |
+| Notas de release | `release-notes/AAAA-MM-DD-mcp-reportia-vX.Y.Z.md` (sin versión solo mientras no se publica) |
 | Esta convención | `release-notes/README.md` |
 | Registro técnico | [`CHANGELOG.md`](../CHANGELOG.md) |
 | Versión y tag | git, en este repositorio |

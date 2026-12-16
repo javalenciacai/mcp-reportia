@@ -425,9 +425,9 @@ describe('HU-0 · el perfil es opcional y no cambia el comportamiento por defect
       expect(pickRiskNote([...names].sort((a, b) => b.localeCompare(a)))).toEqual(forward);
     });
 
-    it('hay una sola nota sin sufijo de versión (la vigente) y la de riesgos lleva sufijo', () => {
+    it('ninguna nota publicada queda sin sufijo de versión y la de riesgos lleva sufijo', () => {
       const unsuffixed = notes.map((n) => path.basename(n)).filter((n) => /^\d{4}-\d{2}-\d{2}-mcp-reportia\.md$/.test(n));
-      expect(unsuffixed).toHaveLength(1);
+      expect(unsuffixed).toHaveLength(0);
       expect(RISK_NOTE).toMatch(/-v\d+\.\d+\.\d+\.md$/);
     });
 

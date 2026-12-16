@@ -1,5 +1,11 @@
 ﻿# Changelog
 
+## Sin publicar
+
+- Documentación: la nota vigente de la v0.5.1 pasa a llamarse `2026-12-14-mcp-reportia-v0.5.1.md` (renombrado puro, mismo contenido) y `release-notes/README.md` se alinea con la regla unificada de nombres: toda nota publicada lleva su versión, distintivo `-integrada` para las absorbidas, guía de citas y fecha de una versión según el tipo de etiqueta.
+
+- [Nota de versión](release-notes/2026-12-14-mcp-reportia-v0.5.1.md)
+
 ## v0.5.1
 
 ### Fix: `node_modules/.bin/mcp-reportia` (and local `npx mcp-reportia`) never started the server (REQ-MCP-BIN-01)
