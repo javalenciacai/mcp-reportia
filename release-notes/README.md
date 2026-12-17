@@ -28,7 +28,7 @@ El texto común de los apartados siguientes es el canónico de `kaizen-org`, pub
 `v0.5.6` ([`release-notes/README.md` de esa etiqueta](https://github.com/javalenciacai/kaizen-org/blob/v0.5.6/release-notes/README.md)).
 Se cita literal; los ejemplos y las reglas propias de este repo quedan aquí.
 
-- Una nota por versión publicada con tag SemVer: `AAAA-MM-DD-mcp-reportia-vX.Y.Z.md` (por ejemplo, `2026-12-14-mcp-reportia-v0.5.1.md`).
+- Una nota por versión publicada con tag SemVer: `AAAA-MM-DD-mcp-reportia-vX.Y.Z.md` (por ejemplo, `2026-11-27-mcp-reportia-v0.5.1.md`).
 - **Ninguna nota publicada queda sin sufijo de versión.** El nombre base `AAAA-MM-DD-mcp-reportia.md` se usa solo mientras la nota no se ha publicado; al publicarse, el nombre lleva su versión (`AAAA-MM-DD-mcp-reportia-vX.Y.Z.md`).
 - Si un mismo día se publican dos versiones, cada nota lleva la suya. No hace falta ninguna regla especial para ese caso.
 
