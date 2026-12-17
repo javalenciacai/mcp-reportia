@@ -24,6 +24,7 @@ variables de entorno se pueden usar y qué se corrige. Se escribe en español, t
 
 ## Nombre del archivo
 
+El texto común de este apartado son **las tres viñetas de nombres** (la codificación y la frontera son de cada repo) → y se cita literal.
 El texto común de los apartados siguientes es el canónico de `kaizen-org`, publicado en la etiqueta
 `v0.5.6` ([`release-notes/README.md` de esa etiqueta](https://github.com/javalenciacai/kaizen-org/blob/v0.5.6/release-notes/README.md)).
 Se cita literal; los ejemplos y las reglas propias de este repo quedan aquí.
