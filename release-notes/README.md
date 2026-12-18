@@ -26,7 +26,7 @@ variables de entorno se pueden usar y qué se corrige. Se escribe en español, t
 
 El texto común de este apartado son **las tres viñetas de nombres** (la codificación y la frontera son de cada repo) → y se cita literal.
 El texto común de los apartados siguientes es el canónico de `kaizen-org`, publicado en la etiqueta
-`v0.5.6` ([`release-notes/README.md` de esa etiqueta](https://github.com/javalenciacai/kaizen-org/blob/v0.5.6/release-notes/README.md)).
+`v0.5.10` ([`release-notes/README.md` de esa etiqueta](https://github.com/javalenciacai/kaizen-org/blob/v0.5.10/release-notes/README.md)).
 Se cita literal; los ejemplos y las reglas propias de este repo quedan aquí.
 
 - Una nota por versión publicada con tag SemVer: `AAAA-MM-DD-mcp-reportia-vX.Y.Z.md` (por ejemplo, `2026-11-27-mcp-reportia-v0.5.1.md`).
@@ -48,6 +48,8 @@ Cuando el contenido de una nota se integró en la nota definitiva de su versión
 3. **Nota sin publicar:** no se cita como publicada; se referencia por el PR que la introduce.
 
 Antes de enlazar, **comprueba que el fichero existe en el destino elegido** (etiqueta o commit): `git cat-file -e <destino>:release-notes/<nombre>.md` no debe dar error.
+
+**Cuando la nota ya cambió de nombre, cita el nombre que tiene en su etiqueta.** El árbol de una etiqueta conserva el nombre que la nota tenía cuando se publicó: si después se renombró (por ejemplo, al pasar a llevar su versión), **el nombre del árbol de esa etiqueta no cambia**. Por eso la cita va al fichero **con el nombre que tiene en esa etiqueta**, y si además se quiere la versión actual, esa se cita **por el commit** que la añadió. Es decir: **una guía no cita un nombre, cita un nombre-con-su-etiqueta**.
 
 **Ejemplo de este repo** (no forma parte del texto común). La nota de la v0.5.1 dentro de la etiqueta
 `v0.5.1` se llama `2026-11-27-mcp-reportia.md`: su nombre cambió después, cuando se le añadió la versión.
