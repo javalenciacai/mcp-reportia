@@ -51,13 +51,6 @@ Antes de enlazar, **comprueba que el fichero existe en el destino elegido** (eti
 
 **Cuando la nota ya cambió de nombre, cita el nombre que tiene en su etiqueta.** El árbol de una etiqueta conserva el nombre que la nota tenía cuando se publicó: si después se renombró (por ejemplo, al pasar a llevar su versión), **el nombre del árbol de esa etiqueta no cambia**. Por eso la cita va al fichero **con el nombre que tiene en esa etiqueta**, y si además se quiere la versión actual, esa se cita **por el commit** que la añadió. Es decir: **una guía no cita un nombre, cita un nombre-con-su-etiqueta**.
 
-**Ejemplo de este repo** (no forma parte del texto común). La nota de la v0.5.1 dentro de la etiqueta
-`v0.5.1` se llama `2026-11-27-mcp-reportia.md`: su nombre cambió después, cuando se le añadió la versión.
-Se cita con su etiqueta, en el árbol de esa etiqueta, con el nombre que tiene allí:
-<https://github.com/javalenciacai/mcp-reportia/blob/v0.5.1/release-notes/2026-11-27-mcp-reportia.md>
-(`git cat-file -e v0.5.1:release-notes/2026-11-27-mcp-reportia.md` no da error). Con el nombre actual de la
-rama (`2026-11-27-mcp-reportia-v0.5.1.md`), que solo difiere en el sufijo de versión, esa cita no resolvería dentro de la etiqueta.
-
 ### Fecha de una versión
 
 La fecha de una versión publicada es la de **su etiqueta**, no la del commit al que apunta.
@@ -67,6 +60,21 @@ La fecha de una versión publicada es la de **su etiqueta**, no la del commit al
 - **Regla que evita el caso anterior:** usar siempre etiqueta anotada y crearla el día de la publicación. Así la fecha de la versión **es** la de su etiqueta y no hay nada que aproximar.
 
 **Aviso:** `git log -1 --format=%ad --date=short vX.Y.Z` (fecha del autor) coincide hoy con la fecha de la etiqueta en las versiones revisadas, por lo que el defecto está latente. El día que se etiquete en otro día, o al recuperar un release antiguo, se anunciará una fecha que no es la de publicación. Por eso no basta con que el comando sea correcto: esta regla debe aplicarse siempre.
+
+## Contenido propio de este repo
+
+Este apartado **no forma parte del texto común**: es de `mcp-reportia`. Complementa los apartados «Cómo citar una nota» y «Fecha de una versión», de los que se movió sin cambiar su texto.
+
+### Ejemplo propio de «Cómo citar una nota»
+
+**Ejemplo de este repo** (no forma parte del texto común). La nota de la v0.5.1 dentro de la etiqueta
+`v0.5.1` se llama `2026-11-27-mcp-reportia.md`: su nombre cambió después, cuando se le añadió la versión.
+Se cita con su etiqueta, en el árbol de esa etiqueta, con el nombre que tiene allí:
+<https://github.com/javalenciacai/mcp-reportia/blob/v0.5.1/release-notes/2026-11-27-mcp-reportia.md>
+(`git cat-file -e v0.5.1:release-notes/2026-11-27-mcp-reportia.md` no da error). Con el nombre actual de la
+rama (`2026-11-27-mcp-reportia-v0.5.1.md`), que solo difiere en el sufijo de versión, esa cita no resolvería dentro de la etiqueta.
+
+### Dato propio de «Fecha de una versión»
 
 En este repositorio hay 16 etiquetas: 9 ligeras y 7 anotadas, así que la ligera es la mayoría y una
 guía que solo dijera «usa `%(taggerdate:short)`» dejaría sin respuesta a más de la mitad de los casos.
